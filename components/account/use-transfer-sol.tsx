@@ -1,8 +1,8 @@
-import { PublicKey, TransactionSignature } from '@solana/web3.js'
+import { createTransaction } from '@/components/solana/create-transaction-util'
 import { useConnection } from '@/components/solana/solana-provider'
-import { useMutation } from '@tanstack/react-query'
 import { useWalletUi } from '@/components/solana/use-wallet-ui'
-import { createTransaction } from '@/components/solana/create-transaction'
+import { PublicKey, TransactionSignature } from '@solana/web3.js'
+import { useMutation } from '@tanstack/react-query'
 import { useGetBalanceInvalidate } from './use-get-balance'
 
 export function useTransferSol({ address }: { address: PublicKey }) {
@@ -23,9 +23,9 @@ export function useTransferSol({ address }: { address: PublicKey }) {
         })
 
         // Send transaction and await for signature
-        signature = await signAndSendTransaction(transaction, minContextSlot)
+        signature = await signAndSendTransaction(transaction)
 
-        // Send transaction and await for signature
+        // Confirm the transaction
         await connection.confirmTransaction({ signature, ...latestBlockhash }, 'confirmed')
 
         console.log(signature)

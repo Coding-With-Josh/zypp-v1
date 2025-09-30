@@ -9,7 +9,8 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.beeman.web3jsexpopaper"
     },
     "android": {
       "adaptiveIcon": {
@@ -17,7 +18,10 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.beeman.web3jsexpopaper"
+      "package": "com.beeman.web3jsexpopaper",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -40,14 +44,26 @@
         }
       ],
       "expo-web-browser",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-barcode-scanner",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to scan barcodes."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
       "router": {},
-      "eas": {}
+      "eas": {
+        "projectId": "f72220e1-3f0b-430d-9092-2e93471887a8"
+      },
+      "supabaseUrl": "https://lzuwuemolvbvwpzjvmnm.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6dXd1ZW1vbHZidndwemp2bW5tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg5MDUxNzcsImV4cCI6MjA3NDQ4MTE3N30.V0OAsyD9tM7rAw7gtwSAbv6kZXTpoOiCsso_3jFc1-M",
+      "solanaClusterUrl": "https://api.devnet.solana.com",
+      "dropfiSecretKey": "slBxod/RvaY6pOWpRb6wBGDQZCsMoBRZPx2O+yrVOxw="
     }
   }
 }

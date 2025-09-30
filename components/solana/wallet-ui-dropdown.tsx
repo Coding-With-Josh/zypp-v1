@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
-import { Linking } from 'react-native'
-import Clipboard from '@react-native-clipboard/clipboard'
+import { useCluster } from '@/components/cluster/cluster-provider'
 import { useWalletUi } from '@/components/solana/use-wallet-ui'
 import { ellipsify } from '@/utils/ellipsify'
-import { useCluster } from '@/components/cluster/cluster-provider'
+import Clipboard from '@react-native-clipboard/clipboard'
+import React, { useState } from 'react'
+import { Linking } from 'react-native'
 import { Button, ButtonProps, Menu } from 'react-native-paper'
 
 function BaseButton({
@@ -36,10 +36,10 @@ export function WalletUiDisconnectButton({ label = 'Disconnect', then }: { label
 
 export function WalletUiDropdown() {
   const { getExplorerUrl } = useCluster()
-  const { account, disconnect } = useWalletUi()
+  const { publicKey, disconnect, connected } = useWalletUi()
   const [isOpen, setIsOpen] = useState(false)
 
-  if (!account) {
+  if (!connected || !publicKey) {
     return <WalletUiConnectButton then={() => setIsOpen(false)} />
   }
 
@@ -50,7 +50,7 @@ export function WalletUiDropdown() {
       onDismiss={() => setIsOpen(false)}
       anchor={
         <BaseButton
-          label={account ? ellipsify(account.publicKey.toString()) : 'Connect'}
+          label={publicKey ? ellipsify(publicKey.toString()) : 'Connect'}
           icon="wallet"
           onPress={() => setIsOpen(true)}
         />
@@ -61,14 +61,14 @@ export function WalletUiDropdown() {
     >
       <Menu.Item
         onPress={() => {
-          Clipboard.setString(account.publicKey.toString())
+          Clipboard.setString(publicKey.toString())
           setIsOpen(false)
         }}
         title="Copy Address"
       />
       <Menu.Item
         onPress={async () => {
-          await Linking.openURL(getExplorerUrl(`account/${account.publicKey.toString()}`))
+          await Linking.openURL(getExplorerUrl(`account/${publicKey.toString()}`))
           setIsOpen(false)
         }}
         title="View in Explorer"

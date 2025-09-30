@@ -5,12 +5,21 @@
   },
   "build": {
     "base": {
-      "pnpm": "10.12.3"
+      "pnpm": "10.12.3",
+      "android": {
+        "gradleCommand": ":app:assembleRelease",
+        "buildType": "apk"
+      }
     },
     "development": {
       "extends": "base",
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "android": {
+        "gradleCommand": ":app:assembleDebug",
+        "buildType": "apk",
+        "withoutCredentials": true
+      }
     },
     "preview": {
       "extends": "base",

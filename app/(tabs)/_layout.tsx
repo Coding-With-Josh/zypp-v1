@@ -1,6 +1,6 @@
+import { UiIconSymbol } from '@/components/ui/ui-icon-symbol'
 import { Tabs } from 'expo-router'
 import React from 'react'
-import { UiIconSymbol } from '@/components/ui/ui-icon-symbol'
 
 export default function TabLayout() {
   return (
@@ -15,10 +15,24 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="transactions"
+        options={{
+          title: 'Send',
+          tabBarIcon: ({ color }) => <UiIconSymbol size={28} name="paperplane.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: 'Settings',
           tabBarIcon: ({ color }) => <UiIconSymbol size={28} name="gearshape.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="offline"
+        options={{
+          title: 'Offline',
+          tabBarIcon: ({ color }) => <UiIconSymbol size={28} name="arrow.triangle.2.circlepath" color={color} />,
         }}
       />
       <Tabs.Screen

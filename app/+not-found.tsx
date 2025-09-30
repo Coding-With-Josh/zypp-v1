@@ -13,7 +13,7 @@ export default function NotFoundScreen() {
       <Stack.Screen options={{ title: 'Oops!' }} />
       <AppText variant="headlineMedium">This screen does not exist.</AppText>
       <Button mode="contained-tonal" onPressIn={() => router.replace('/')}>
-        Go to home screen!
+        Oops... Seems you've gotten lost
       </Button>
     </AppView>
   )

@@ -1,21 +1,33 @@
-import { getRandomValues as expoCryptoGetRandomValues } from 'expo-crypto'
-import { Buffer } from 'buffer'
+import { Buffer } from 'buffer';
+import { getRandomValues as expoCryptoGetRandomValues } from 'expo-crypto';
+import 'react-native-get-random-values';
 
-global.Buffer = Buffer
+// Buffer polyfill
+global.Buffer = Buffer;
 
-// getRandomValues polyfill
+// Crypto polyfill
 class Crypto {
-  getRandomValues = expoCryptoGetRandomValues
+  getRandomValues = expoCryptoGetRandomValues;
 }
 
-const webCrypto = typeof crypto !== 'undefined' ? crypto : new Crypto()
+const webCrypto = typeof crypto !== 'undefined' ? crypto : new Crypto();
 
-;(() => {
+(() => {
   if (typeof crypto === 'undefined') {
     Object.defineProperty(window, 'crypto', {
       configurable: true,
       enumerable: true,
       get: () => webCrypto,
-    })
+    });
   }
-})()
+})();
+
+// TextEncoder polyfill
+if (typeof TextEncoder === 'undefined') {
+  global.TextEncoder = require('text-encoding').TextEncoder;
+}
+
+// TextDecoder polyfill
+if (typeof TextDecoder === 'undefined') {
+  global.TextDecoder = require('text-encoding').TextDecoder;
+}
